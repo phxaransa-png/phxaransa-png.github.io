@@ -1,0 +1,50 @@
+[
+  {
+    "file": "DSC00012.jpg",
+    "width": 6000,
+    "height": 4000,
+    "preview": "previews/DSC00012.jpg"
+  },
+  {
+    "file": "DSC09921.jpg",
+    "width": 6000,
+    "height": 4000,
+    "preview": "previews/DSC09921.jpg"
+  },
+  {
+    "file": "DSC09946.jpg",
+    "width": 5352,
+    "height": 3568,
+    "preview": "previews/DSC09946.jpg"
+  },
+  {
+    "file": "IMG_1323-Editar.jpg",
+    "width": 5368,
+    "height": 3579,
+    "preview": "previews/IMG_1323-Editar.jpg"
+  },
+  {
+    "file": "IMG_1357-Editar.jpg",
+    "width": 3903,
+    "height": 5854,
+    "preview": "previews/IMG_1357-Editar.jpg"
+  },
+  {
+    "file": "IMG_1416.jpg",
+    "width": 3740,
+    "height": 5610,
+    "preview": "previews/IMG_1416.jpg"
+  },
+  {
+    "file": "IMG_1453.jpg",
+    "width": 5000,
+    "height": 3333,
+    "preview": "previews/IMG_1453.jpg"
+  },
+  {
+    "file": "IMG_1476.jpg",
+    "width": 3501,
+    "height": 5252,
+    "preview": "previews/IMG_1476.jpg"
+  }
+]

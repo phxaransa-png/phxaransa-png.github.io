@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:,">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>About | Aransa Duque</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .about-page {
+            display: flex;
+            min-height: 100vh;
+            min-height: 100dvh;
+            flex-direction: column;
+            background: #000;
+            color: #fff;
+            text-align: left;
+        }
+
+        .about-page .page-header {
+            width: min(1200px, 100%);
+            margin: 0 auto;
+            padding: 1px 24px 8px;
+            text-align: left;
+        }
+
+        .about-page .page-title {
+            margin-bottom: 0;
+            text-align: left;
+        }
+
+        .about-content {
+            display: block;
+            width: min(1200px, 100%);
+            flex: 1;
+            margin: 0 auto;
+            padding: 16px 24px 72px;
+        }
+
+        .about-columns {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 60px;
+            align-items: start;
+        }
+
+        .about-copy {
+            color: #fff;
+            font-family: "Courier New", Courier, monospace;
+            font-size: clamp(13px, 1vw, 15px);
+            font-weight: 400;
+            line-height: 1.7;
+            letter-spacing: 0.01em;
+            text-align: justify;
+        }
+
+        .about-copy p {
+            margin: 0 0 19px;
+        }
+
+        .about-copy p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-language-label {
+            display: none;
+        }
+
+        .about-contact {
+            margin-top: 28px;
+            color: #fff;
+            font-family: "Courier New", Courier, monospace;
+            font-size: clamp(13px, 1vw, 15px);
+            font-weight: 400;
+            line-height: 1.7;
+            letter-spacing: 0.01em;
+            text-align: left;
+        }
+
+        .about-contact h2 {
+            margin: 0 0 7px;
+            color: inherit;
+            font: inherit;
+            font-weight: 700;
+        }
+
+        .about-contact p {
+            margin: 0;
+        }
+
+        .about-contact a {
+            color: inherit;
+            font-weight: 400;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .about-contact a:hover,
+        .about-contact a:focus-visible {
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .about-contact a:focus-visible {
+            outline: 1px solid rgba(255, 255, 255, 0.8);
+            outline-offset: 3px;
+        }
+
+        .about-footer {
+            width: min(1200px, 100%);
+            margin: 0 auto;
+            padding: 18px 24px 24px;
+            color: rgba(255, 255, 255, 0.62);
+            font-family: "Courier New", Courier, monospace;
+            font-size: 11px;
+            font-weight: 400;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        @media (max-width: 600px) {
+            .about-content {
+                padding-top: 12px;
+                padding-bottom: 48px;
+            }
+
+            .about-columns {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 76px;
+            }
+
+            .about-copy {
+                font-size: 13px;
+                line-height: 1.65;
+            }
+
+            .about-language-label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: 700;
+                line-height: 1.65;
+            }
+
+            .about-copy p {
+                margin-bottom: 17px;
+            }
+
+            .about-contact {
+                font-size: 13px;
+                line-height: 1.65;
+            }
+
+            .about-footer {
+                font-size: 10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/fonts/fonts.css">
+</head>
+<body class="about-page">
+    <a href="../index.html" class="site-back-link page-back-position"><span class="site-back-arrow" aria-hidden="true">←</span><span>BACK</span></a>
+
+    <header class="page-header">
+        <h1 class="page-title">ABOUT</h1>
+    </header>
+
+    <main class="about-content">
+        <div class="about-columns">
+            <div class="about-copy">
+                <span class="about-language-label">EN.</span>
+                <p>Venezuelan-born, Barcelona-based photographer and creative director Aransa Duque works at the intersection of fashion, art and moving image.</p>
+
+                <p>With a background in Audiovisual Media, her multidisciplinary practice combines photography, cinematic storytelling, mixed media and digital experimentation. Her work explores intimacy, identity and the relationship between reality and imagination, constructing visual worlds that oscillate between vulnerability and surrealism.</p>
+
+                <p>Working across fashion editorials, creative campaigns, fashion films and personal projects, Aransa approaches image-making as both a narrative and an emotional experience.</p>
+
+                <p>She is also the co-founder of YASSIFICADOS, an independent creative collective exploring contemporary visual culture through collaborative and multidisciplinary productions.</p>
+
+                <p>Based in Barcelona. Available worldwide.</p>
+            </div>
+
+            <div class="about-copy">
+                <span class="about-language-label">CAST.</span>
+                <p>Venezolana, ahora en Barcelona, Aransa Duque es fotógrafa y directora creativa. Su trabajo se sitúa en la industria de la moda y el arte.</p>
+
+                <p>Con formación en Medios Audiovisuales, su práctica multidisciplinar combina fotografía, narrativa cinematográfica, técnicas mixtas y experimentación digital. Su trabajo explora la intimidad, la identidad y la relación entre la realidad y la imaginación, construyendo universos visuales que oscilan entre la vulnerabilidad y el surrealismo.</p>
+
+                <p>A través de editoriales de moda, campañas creativas, fashion films y proyectos personales, Aransa concibe la creación de imágenes como una experiencia tanto narrativa como emocional.</p>
+
+                <p>También es cofundadora de YASSIFICADOS, un colectivo creativo independiente que explora la cultura visual contemporánea mediante producciones colaborativas y multidisciplinares.</p>
+
+                <p>Ahora en Barcelona. Disponible para proyectos internacionales.</p>
+            </div>
+        </div>
+
+        <section class="about-contact" aria-labelledby="about-contact-title">
+            <h2 id="about-contact-title">CONTACT</h2>
+            <p>Email: <a href="mailto:phxaransa@gmail.com">phxaransa@gmail.com ↗</a></p>
+            <p>Instagram: <a href="https://www.instagram.com/aransaduque/" target="_blank" rel="noopener noreferrer">@aransaduque ↗</a></p>
+        </section>
+    </main>
+
+    <footer class="about-footer">© Aransa Duque 2026. All rights reserved.</footer>
+</body>
+</html>

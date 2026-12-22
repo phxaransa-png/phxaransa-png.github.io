@@ -1,0 +1,32 @@
+[
+  {
+    "file": "EDITO3.jpg",
+    "width": 4800,
+    "height": 6000,
+    "preview": "previews/EDITO3.jpg"
+  },
+  {
+    "file": "EDITO7-Editar-Editar.jpg",
+    "width": 5280,
+    "height": 4000,
+    "preview": "previews/EDITO7-Editar-Editar.jpg"
+  },
+  {
+    "file": "EDITO9.2.jpg",
+    "width": 4000,
+    "height": 6000,
+    "preview": "previews/EDITO9.2.jpg"
+  },
+  {
+    "file": "EDITO12.2.jpg",
+    "width": 4000,
+    "height": 6000,
+    "preview": "previews/EDITO12.2.jpg"
+  },
+  {
+    "file": "EDITO13.2.jpg",
+    "width": 5000,
+    "height": 4000,
+    "preview": "previews/EDITO13.2.jpg"
+  }
+]

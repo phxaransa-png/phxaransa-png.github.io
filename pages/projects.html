@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:,">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aransa Duque</title>
+
+    <!-- FUENTES -->
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .projects-page .page-header {
+            width: min(1200px, 100%);
+            margin: 0 auto;
+            padding: 1px 24px 8px;
+            text-align: left;
+        }
+
+        .projects-page .page-title {
+            margin-bottom: 0;
+            text-align: left;
+        }
+
+        .projects-page .services-marquee {
+            width: min(1200px, 100%);
+            margin: 0 auto 36px;
+            padding: 0 24px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .projects-page .services-track {
+            display: flex;
+            column-gap: 60px;
+            width: max-content;
+            animation: services-marquee 76s linear infinite;
+        }
+
+        .projects-page .services-marquee:hover .services-track,
+        .projects-page .services-marquee:focus-within .services-track {
+            animation-play-state: paused;
+        }
+
+        .projects-page .services-set {
+            display: grid;
+            flex: 0 0 max(720px, min(1152px, calc(100vw - 48px)));
+            flex-shrink: 0;
+            width: max(720px, min(1152px, calc(100vw - 48px)));
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            column-gap: 60px;
+            box-sizing: border-box;
+            color: #fff;
+            font-family: "Courier New", Courier, monospace;
+            font-size: clamp(9px, 0.8vw, 11px);
+            line-height: 1.5;
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+        }
+
+        .projects-page .service-block {
+            min-width: 0;
+            font-weight: 400;
+        }
+
+        .projects-page .service-block h2 {
+            margin: 0 0 8px;
+            font: inherit;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .projects-page .service-list p {
+            margin: 0 0 3px;
+            font-weight: 400;
+            text-align: justify;
+            text-align-last: justify;
+        }
+
+        @keyframes services-marquee {
+            from { transform: translateX(calc(-50% - 30px)); }
+            to { transform: translateX(0); }
+        }
+
+        .projects-page .gallery {
+            display: grid;
+            width: min(1200px, 100%);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            column-gap: clamp(18px, 2.4vw, 36px);
+            row-gap: clamp(32px, 4vw, 48px);
+            justify-content: stretch;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+        }
+
+        .projects-page .gallery-item,
+        .projects-page .gallery-item:hover {
+            width: 100%;
+            min-width: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .projects-page .gallery-item:last-child:nth-child(3n+1) {
+            grid-column: auto;
+            justify-self: stretch;
+        }
+
+        .projects-page .gallery-item > a.project-link {
+            display: block;
+            width: 100%;
+            height: 100%;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .project-cover-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background: #080808;
+        }
+
+        .project-cover-image {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0;
+            transition: opacity 200ms ease;
+        }
+
+        .projects-page .ivory-cover-zoom .project-cover-image {
+            transform: scale(1.45);
+            transform-origin: center;
+        }
+
+        .projects-page .intimate-cover-zoom .project-cover-image {
+            top: 0;
+            bottom: auto;
+            height: 104.76%;
+            object-position: 29% 85%;
+            transform: scale(1.05);
+            transform-origin: 19% 0%;
+        }
+
+        .projects-page .nudel-cover-contain .project-cover-frame {
+            background: #000;
+        }
+
+        .projects-page .nudel-cover-contain .project-cover-image {
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .project-cover-image.is-active {
+            opacity: 1;
+        }
+
+        .projects-page .gallery-item .desc {
+            padding: 14px 0 0;
+            margin: 0;
+            text-align: left;
+            font-family: "Bodoni Moda", "Didot", "Bodoni 72", "Bodoni MT", serif;
+            font-size: clamp(20px, 1.5vw, 22px);
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+
+        .projects-page .gallery-item .subtitle {
+            margin-top: 2px;
+            text-align: left;
+            color: rgba(255, 255, 255, 0.72);
+            font-family: "Courier New", Courier, monospace;
+            font-size: clamp(11px, 0.85vw, 12px);
+            font-weight: 400;
+            line-height: 1.4;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .projects-page .gallery-item:hover {
+            border: 0;
+        }
+
+        .projects-page .project-link:focus-visible {
+            outline: 1px solid rgba(255, 255, 255, 0.75);
+            outline-offset: 5px;
+        }
+
+        .projects-footer {
+            width: min(1200px, 100%);
+            margin: 40px auto 0;
+            padding: 0 24px 24px;
+            color: #fff;
+            text-align: left;
+        }
+
+        .projects-footer-columns {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            column-gap: 60px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: clamp(9px, 0.8vw, 11px);
+            font-weight: 400;
+            line-height: 1.5;
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+        }
+
+        .projects-footer-block {
+            min-width: 0;
+            font-weight: 400;
+        }
+
+        .projects-footer-block h2 {
+            margin: 0 0 8px;
+            color: inherit;
+            font: inherit;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .projects-footer-block p {
+            margin: 0 0 3px;
+            font-weight: 400;
+            text-align: left;
+        }
+
+        .projects-footer a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 200ms ease;
+        }
+
+        .projects-footer a:hover,
+        .projects-footer a:focus-visible {
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .projects-footer-bottom {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-top: 96px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: clamp(9px, 0.8vw, 11px);
+            font-weight: 400;
+            line-height: 1.5;
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+        }
+
+        .projects-footer-bottom p {
+            margin: 0;
+        }
+
+        .projects-footer-top-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45em;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 900px) {
+            .projects-page .gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .projects-page .gallery {
+                width: min(480px, 100%);
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 34px;
+            }
+
+            .projects-page .gallery-item .desc {
+                font-size: 20px;
+                letter-spacing: 0.8px;
+            }
+
+            .projects-page .gallery-item .subtitle {
+                font-size: 11px;
+            }
+
+            .projects-footer-columns {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 24px;
+            }
+
+            .projects-footer-bottom {
+                gap: 12px;
+                margin-top: 48px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .projects-page .services-track {
+                width: 100%;
+                animation: none;
+                transform: none;
+            }
+
+            .projects-page .services-set {
+                flex-basis: 100%;
+                width: 100%;
+            }
+
+            .projects-page .services-set[aria-hidden="true"] {
+                display: none;
+            }
+
+            .project-cover-image {
+                transition-duration: 0.01ms;
+            }
+        }
+
+        @media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+            .projects-page .services-set {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                row-gap: 18px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/fonts/fonts.css">
+</head>
+<body class="projects-page">
+
+    <a href="../index.html" class="site-back-link page-back-position"><span class="site-back-arrow" aria-hidden="true">←</span><span>BACK</span></a>
+
+    <!-- WEBSITE TITLE -->
+    <div class="page-header">
+        <h1 class="page-title">PROJECTS</h1>
+    </div>
+
+    <div class="services-marquee" aria-label="Services">
+        <div class="services-track">
+            <div class="services-set">
+                <section class="service-block">
+                    <h2>PHOTOGRAPHY</h2>
+                    <div class="service-list">
+                        <p>Fashion Editorials</p>
+                        <p>Fashion Campaigns</p>
+                        <p>Lookbooks &amp; E-commerce</p>
+                        <p>Portraits &amp; Model Tests</p>
+                        <p>Backstage &amp; Fashion Shows</p>
+                        <p>Product Photography</p>
+                    </div>
+                </section>
+                <section class="service-block">
+                    <h2>CREATIVE DIRECTION</h2>
+                    <div class="service-list">
+                        <p>Concept Development</p>
+                        <p>Art Direction</p>
+                        <p>Visual Research &amp; Moodboards</p>
+                        <p>Campaign Conceptualization</p>
+                        <p>Visual Storytelling</p>
+                    </div>
+                </section>
+                <section class="service-block">
+                    <h2>AUDIOVISUAL PRODUCTION</h2>
+                    <div class="service-list">
+                        <p>Fashion Films</p>
+                        <p>Creative Video Production</p>
+                        <p>Branded Content</p>
+                        <p>Short-form Video</p>
+                        <p>Behind the Scenes</p>
+                    </div>
+                </section>
+                <section class="service-block">
+                    <h2>POST-PRODUCTION</h2>
+                    <div class="service-list">
+                        <p>Photo Editing &amp; Retouching</p>
+                        <p>Color Grading</p>
+                        <p>Video Editing</p>
+                        <p>Creative Compositing</p>
+                        <p>Mixed Media</p>
+                    </div>
+                </section>
+                <section class="service-block">
+                    <h2>CONTENT CREATION</h2>
+                    <div class="service-list">
+                        <p>Social Media Content</p>
+                        <p>Creative Content Strategy</p>
+                        <p>Branded Visual Content</p>
+                        <p>Digital Campaigns</p>
+                    </div>
+                </section>
+            </div>
+            <div class="services-set" aria-hidden="true">
+                <section class="service-block">
+                    <h2>PHOTOGRAPHY</h2>
+                    <div class="service-list">
+                        <p>Fashion Editorials</p>
+                        <p>Fashion Campaigns</p>
+                        <p>Lookbooks &amp; E-commerce</p>
+                        <p>Portraits &amp; Model Tests</p>
+                        <p>Backstage &amp; Fashion Shows</p>
+                        <p>Product Photography</p>
+                    </div>
+                </section>
+                <section class="service-block">
+                    <h2>CREATIVE DIRECTION</h2>
+                    <div class="service-list">
+                        <p>Concept Development</p>
+                        <p>Art Direction</p>
+                        <p>Visual Research &amp; Moodboards</p>
+                        <p>Campaign Conceptualization</p>
+                        <p>Visual Storytelling</p>
+                    </div>
+                </section>
+                <section class="service-block">
+                    <h2>AUDIOVISUAL PRODUCTION</h2>
+                    <div class="service-list">
+                        <p>Fashion Films</p>
+                        <p>Creative Video Production</p>
+                        <p>Branded Content</p>
+                        <p>Short-form Video</p>
+                        <p>Behind the Scenes</p>
+                    </div>
+                </section>
+                <section class="service-block">
+                    <h2>POST-PRODUCTION</h2>
+                    <div class="service-list">
+                        <p>Photo Editing &amp; Retouching</p>
+                        <p>Color Grading</p>
+                        <p>Video Editing</p>
+                        <p>Creative Compositing</p>
+                        <p>Mixed Media</p>
+                    </div>
+                </section>
+                <section class="service-block">
+                    <h2>CONTENT CREATION</h2>
+                    <div class="service-list">
+                        <p>Social Media Content</p>
+                        <p>Creative Content Strategy</p>
+                        <p>Branded Visual Content</p>
+                        <p>Digital Campaigns</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- GALERIA -->
+    <div class="gallery">
+
+        <div class="gallery-item" data-gallery-folder="mundi">
+            <a href="mundi.html" class="project-link">
+                <div class="project-cover-frame" aria-hidden="true">
+                    <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
+                    <img class="project-cover-image" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="desc">Mundi</div>
+                <p class="subtitle">Personal project</p>
+            </a>
+        </div>
+
+        <div class="gallery-item" data-gallery-folder="angel">
+            <a href="angel.html" class="project-link">
+                <div class="project-cover-frame" aria-hidden="true">
+                    <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
+                    <img class="project-cover-image" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="desc">ANGEL</div>
+                <p class="subtitle">Personal Project</p>
+            </a>
+        </div>
+
+        <div class="gallery-item" data-gallery-folder="sacred_dust">
+            <a href="sacred_dust.html" class="project-link">
+                <div class="project-cover-frame" aria-hidden="true">
+                    <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
+                    <img class="project-cover-image" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="desc">SACRED DUST</div>
+                <p class="subtitle">Hakobyan Studio</p>
+            </a>
+        </div>
+
+        <div class="gallery-item" data-gallery-folder="star_fox">
+            <a href="star_fox.html" class="project-link">
+                <div class="project-cover-frame" aria-hidden="true">
+                    <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
+                    <img class="project-cover-image" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="desc">STAR FOX</div>
+                <p class="subtitle">Carrieri Studio AW 26/27</p>
+            </a>
+        </div>
+
+        <div class="gallery-item nudel-cover-contain" data-static-image="gallery-icons/nudel_fondonegro.png">
+            <a href="nudel.html" class="project-link">
+                <div class="project-cover-frame" aria-hidden="true">
+                    <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
+                    <img class="project-cover-image" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="desc">NUDEL</div>
+                <p class="subtitle">Fashion film</p>
+            </a>
+        </div>
+
+        <div class="gallery-item" data-gallery-folder="nobatta">
+            <a href="arma_doble_filo.html" class="project-link">
+                <div class="project-cover-frame" aria-hidden="true">
+                    <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
+                    <img class="project-cover-image" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="desc">ARMA DE DOBLE FILO</div>
+                <p class="subtitle">Nobatta 2026</p>
+            </a>
+        </div>
+
+        <div class="gallery-item ivory-cover-zoom" data-static-image="../assets/ivory/IMG_1323-Editar.jpg">
+            <a href="ivory.html" class="project-link">
+                <div class="project-cover-frame" aria-hidden="true">
+                    <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
+                    <img class="project-cover-image" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="desc">IVORY</div>
+                <p class="subtitle">Personal Project</p>
+            </a>
+        </div>
+
+        <div class="gallery-item intimate-cover-zoom" data-static-image="../assets/gigi_rojas/IMG_3063.jpg">
+            <a href="gigi_rojas.html" class="project-link">
+                <div class="project-cover-frame" aria-hidden="true">
+                    <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
+                    <img class="project-cover-image" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="desc">INTIMATE</div>
+                <p class="subtitle">Roll Up Magazine 2026</p>
+            </a>
+        </div>
+
+        <div class="gallery-item" data-gallery-folder="capsulle_collection">
+            <a href="capsule_collection.html" class="project-link">
+                <div class="project-cover-frame" aria-hidden="true">
+                    <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
+                    <img class="project-cover-image" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="desc">Capsule Collection</div>
+                <p class="subtitle">FW26 NH2</p>
+            </a>
+        </div>
+    
+    </div>
+
+    <footer class="projects-footer" aria-label="Contact and project information">
+        <div class="projects-footer-columns">
+            <section class="projects-footer-block">
+                <h2>CONTACT</h2>
+                <p>EMAIL</p>
+                <p><a href="mailto:phxaransa@gmail.com">PHXARANSA@GMAIL.COM ↗</a></p>
+            </section>
+
+            <section class="projects-footer-block">
+                <h2>SOCIALS</h2>
+                <p>INSTAGRAM</p>
+                <p><a href="https://www.instagram.com/aransaduque/" target="_blank" rel="noopener noreferrer">@ARANSADUQUE ↗</a></p>
+            </section>
+
+            <section class="projects-footer-block">
+                <h2>AVAILABILITY</h2>
+                <p>BASED IN BARCELONA</p>
+                <p>AVAILABLE WORLDWIDE</p>
+            </section>
+        </div>
+
+        <div class="projects-footer-bottom">
+            <p>© ARANSA DUQUE 2026. ALL RIGHTS RESERVED.</p>
+            <a class="projects-footer-top-link" href="#">BACK TO TOP <span aria-hidden="true">↑</span></a>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            const cards = Array.from(document.querySelectorAll('.projects-page .gallery-item'));
+
+            function assetUrl(folder, file) {
+                if (file.startsWith('/')) return file;
+                const encodedPath = file.split('/').map(encodeURIComponent).join('/');
+                return `../assets/${encodeURIComponent(folder)}/${encodedPath}`;
+            }
+
+            function setCover(card, imagePath) {
+                const image = card.querySelector('.project-cover-image');
+                image.src = imagePath;
+            }
+
+            cards.forEach(async card => {
+                const staticImage = card.dataset.staticImage;
+                if (staticImage) {
+                    setCover(card, staticImage);
+                    return;
+                }
+
+                const folder = card.dataset.galleryFolder;
+                try {
+                    const response = await fetch(`gallery-photos/${encodeURIComponent(folder)}.json`);
+                    if (!response.ok) throw new Error(`Could not load ${folder} gallery`);
+                    const entries = await response.json();
+                    const firstEntry = entries[0];
+                    if (!firstEntry) return;
+                    const firstImage = typeof firstEntry === 'string'
+                        ? firstEntry
+                        : (firstEntry.preview || firstEntry.file);
+                    if (firstImage) setCover(card, assetUrl(folder, firstImage));
+                } catch (error) {
+                    console.error(error);
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>

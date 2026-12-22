@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:,">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aransa Duque</title>
+
+    <!-- FUENTES -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/home-background-manifests.js" defer></script>
+    <script src="js/home-background.js" defer></script>
+    <style>
+        .home-page .home-background {
+            position: fixed;
+            z-index: -1;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .home-page .home-background-image {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0;
+            transition: opacity 1400ms ease;
+            will-change: opacity;
+        }
+
+        .home-page .home-background-image.is-visible {
+            opacity: 1;
+        }
+
+        .home-page .content {
+            position: absolute;
+            left: max(24px, calc(50vw - 576px));
+            top: 10vh;
+            width: min(760px, calc(100vw - 48px));
+            padding: 0;
+            color: #fff;
+            text-align: left;
+        }
+
+        .home-page .content > h1 {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: clamp(96px, 8vw, 116px);
+            font-weight: 400;
+            line-height: 0.9;
+            text-align: left;
+            text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72);
+        }
+
+        .home-page .content > p {
+            margin-top: 14px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: clamp(12px, 1vw, 15px);
+            font-weight: 700;
+            line-height: 1.5;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78);
+        }
+
+        .home-page .buttons {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            margin-top: 30px;
+        }
+
+        .home-page .contact-control {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .home-page .speech-bubble {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            display: grid;
+            gap: 14px;
+            min-width: max-content;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            color: #fff;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.4;
+            text-align: left;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            visibility: hidden;
+            transform: translateY(-4px);
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s linear 0.22s;
+            z-index: 5;
+        }
+
+        .home-page .speech-bubble.active {
+            opacity: 1;
+            pointer-events: auto;
+            visibility: visible;
+            transform: translateY(0);
+            transition-delay: 0s;
+        }
+
+        .home-page .contact-credit-title {
+            margin: 0 0 3px;
+            font-weight: 700;
+        }
+
+        .home-page .contact-credit a {
+            color: inherit;
+            font-weight: 400;
+            text-decoration: none;
+        }
+
+        .home-page .buttons .button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45em;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            color: #fff;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.4;
+            text-decoration: none;
+            text-transform: uppercase;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78);
+        }
+
+        .home-page .buttons .button:hover {
+            background-color: transparent;
+        }
+
+        .home-page .button-arrow {
+            font-size: 1.05em;
+        }
+
+        @media (max-width: 900px) {
+            .home-page .content {
+                left: 24px;
+                top: 10vh;
+                width: calc(100vw - 48px);
+            }
+
+            .home-page .content > h1 {
+                font-size: clamp(72px, 12vw, 96px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .home-page .content > h1 {
+                font-size: clamp(48px, 12vw, 72px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .home-page .content {
+                top: max(10vh, calc(env(safe-area-inset-top, 0px) + 24px));
+            }
+
+            .home-page .content > h1 {
+                font-size: clamp(42px, 12vw, 58px);
+            }
+
+            .home-page .content > p {
+                font-size: 12px;
+                letter-spacing: 0.03em;
+            }
+
+            .home-page .buttons {
+                gap: 20px;
+                margin-top: 22px;
+            }
+
+            .home-page .buttons .button {
+                font-size: 12px;
+            }
+
+            .home-page .speech-bubble {
+                font-size: 12px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+</head>
+<body class="home-page">
+
+    <!-- BACKGROUND PHOTOGRAPHS -->
+    <div class="home-background" aria-hidden="true">
+        <img class="home-background-image" id="home-background-a" alt="" decoding="async" fetchpriority="high">
+        <img class="home-background-image" id="home-background-b" alt="" decoding="async">
+    </div>
+
+    <!-- WEBSITE TITLE -->
+    <div class="content">
+        <h1>ARANSA DUQUE</h1>
+        <p>PHOTOGRAPHER &amp; CREATIVE DIRECTOR</p>
+
+            <!--BOTONES-->
+
+        <div class="buttons">
+            <a href="./pages/projects.html" class="button">PROJECTS <span class="button-arrow" aria-hidden="true">↗</span></a>
+            <a href="./pages/about.html" class="button">ABOUT <span class="button-arrow" aria-hidden="true">↗</span></a>
+            <div class="contact-control">
+                <button class="button" id="contactBtn" aria-expanded="false" aria-controls="speechBubble">CONTACT <span class="button-arrow" aria-hidden="true">↗</span></button>
+                <div class="speech-bubble" id="speechBubble" aria-hidden="true">
+                    <div class="contact-credit">
+                        <p class="contact-credit-title">INSTAGRAM</p>
+                        <a href="https://www.instagram.com/aransaduque/" target="_blank" rel="noopener noreferrer">@aransaduque ↗</a>
+                    </div>
+                    <div class="contact-credit">
+                        <p class="contact-credit-title">EMAIL</p>
+                        <a href="mailto:phxaransa@gmail.com">phxaransa@gmail.com ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const contactBtn = document.getElementById('contactBtn');
+        const speechBubble = document.getElementById('speechBubble');
+        const contactArrow = contactBtn.querySelector('.button-arrow');
+        const contactControl = contactBtn.closest('.contact-control');
+
+        const setContactOpen = (isOpen) => {
+            speechBubble.classList.toggle('active', isOpen);
+            contactBtn.setAttribute('aria-expanded', String(isOpen));
+            speechBubble.setAttribute('aria-hidden', String(!isOpen));
+            contactArrow.textContent = isOpen ? '−' : '↗';
+        };
+
+        contactBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setContactOpen(!speechBubble.classList.contains('active'));
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!contactControl.contains(e.target)) {
+                setContactOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setContactOpen(false);
+        });
+    </script>
+
+    <!-- TRANSITION BETWEEN PAGES -->
+<script>
+    // Fade in when the page loads
+    window.addEventListener('DOMContentLoaded', () => {
+        document.body.classList.add('loaded');
+    });
+
+    // Fade out before navigating to another page
+    document.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            const opensAnotherContext = this.target && this.target !== '_self';
+            const modifiedClick = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
+
+            if (!href || href.startsWith('#') || this.hasAttribute('download') || opensAnotherContext || modifiedClick || e.defaultPrevented) {
+                return;
+            }
+
+            const destination = new URL(href, window.location.href);
+            const isWebUrl = destination.protocol === 'http:' || destination.protocol === 'https:';
+            const isSameSite = destination.origin === window.location.origin;
+
+            // Fade only for normal links to another page on this site.
+            if (!isWebUrl || !isSameSite) return;
+
+            e.preventDefault();
+            document.body.classList.remove('loaded');
+            document.body.classList.add('fade-out');
+
+            setTimeout(() => {
+                window.location.href = destination.href;
+            }, 200); // match this to your CSS transition duration
+        });
+    });
+</script>
+
+</body>
+</html>

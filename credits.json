@@ -1,0 +1,295 @@
+{
+  "mundi": {
+    "intro": {
+      "text": "A Yassificados Project",
+      "instagram": "yassificados"
+    },
+    "sections": [
+      {
+        "role": "Creative Direction & Photography",
+        "people": [{ "name": "Aransa Duque", "instagram": "aransaduque" }]
+      },
+      {
+        "role": "Editing & Photography Assistance",
+        "people": [{ "name": "Brian Camacho", "instagram": "briancaput" }]
+      },
+      {
+        "role": "Styling",
+        "people": [{ "name": "Geraldine Ramos", "instagram": "grrral" }]
+      },
+      {
+        "role": "Photography Assistance",
+        "people": [{ "name": "Fernanda Duque", "instagram": "ferduquem" }]
+      },
+      {
+        "role": "Fashion Design",
+        "people": [
+          { "name": "Nayara Reyes", "instagram": "_narayaa", "additionalInstagrams": ["nobattaa"] },
+          { "name": "Carolina Hakobyan", "instagram": "hakobyanstudio" }
+        ]
+      },
+      {
+        "role": "Headpiece Design & Creation",
+        "people": [
+          { "name": "Brian Camacho", "instagram": "briancaput" },
+          { "name": "Geraldine Ramos", "instagram": "grrral" }
+        ]
+      },
+      {
+        "role": "Makeup & Hair",
+        "people": [
+          { "name": "Carla Giménez", "instagram": "cmakkeup" },
+          { "name": "Ingrid Lopez", "instagram": "ingridsfiction_" },
+          { "name": "Xavi García", "instagram": "xaviitosmakeup" }
+        ]
+      },
+      {
+        "role": "Models",
+        "people": [
+          { "name": "Varvára Tulinova", "instagram": "shindateki" },
+          { "name": "Valentina Marini", "instagram": "valentinabmarini" },
+          { "name": "Mina Qiu", "instagram": "itsminaqiu" }
+        ]
+      },
+      {
+        "role": "Special Thanks",
+        "people": [{ "name": "Fernanda Duque", "instagram": "ferduquem" }]
+      }
+    ]
+  },
+  "angel": {
+    "sections": [
+      {
+        "role": "Creative Direction & Photography",
+        "people": [{ "name": "Aransa Duque", "instagram": "aransaduque" }]
+      },
+      {
+        "role": "Wardrobe",
+        "people": [{ "name": "Scorpio Studio", "instagram": "scorpiostudio411" }]
+      },
+      {
+        "role": "Styling",
+        "people": [{ "name": "Geraldine Ramos", "instagram": "grrral" }]
+      },
+      {
+        "role": "Art Department",
+        "people": [
+          { "name": "Fernanda Duque", "instagram": "ferduquem" },
+          { "name": "Brian Camacho", "instagram": "briancaput" }
+        ]
+      },
+      {
+        "role": "Set Assistance",
+        "people": [{ "name": "Adrià Molina", "instagram": "adriamoliina" }]
+      },
+      {
+        "role": "Makeup",
+        "people": [
+          { "name": "Carla Giménez", "instagram": "cmakkeup" },
+          { "name": "Mariona Jeronimo", "instagram": "muah.mariona" }
+        ]
+      },
+      {
+        "role": "Models",
+        "people": [
+          { "name": "Rocio García", "instagram": "rociogarcia_11" },
+          { "name": "Sofía Ramírez", "instagram": "sophypnotic" }
+        ]
+      }
+    ]
+  },
+  "nudel": {
+    "sections": [
+      {
+        "role": "Co-Direction & Editing",
+        "people": [{ "name": "Aransa Duque", "instagram": "aransaduque" }]
+      },
+      {
+        "role": "Co-Direction & Styling",
+        "people": [{ "name": "Ninna Guardiani", "instagram": "nudelnotnoodle" }]
+      },
+      {
+        "role": "Art & Graphics",
+        "people": [{ "name": "Fernanda Duque", "instagram": "ferduquem" }]
+      },
+      {
+        "role": "Director of Photography",
+        "people": [{ "name": "Pablo Benitez", "instagram": "btzpablo" }]
+      },
+      {
+        "role": "Music",
+        "people": [{ "name": "Prodlepsis", "instagram": "lepsis4peel" }]
+      },
+      {
+        "role": "Food Styling",
+        "people": [{ "name": "Laura Benitez", "instagram": "benitaslab" }]
+      },
+      {
+        "role": "Makeup",
+        "people": [{ "name": "Xavi García", "instagram": "xaviitosmakeup" }]
+      },
+      {
+        "role": "Models",
+        "people": [
+          { "name": "Sofia Narbona", "instagram": "aqasofi" },
+          { "name": "Claudia Dorado", "instagram": "claudiadorado" },
+          { "name": "Martina Gil", "instagram": "mmerymmoo" }
+        ]
+      },
+      {
+        "role": "Special Thanks",
+        "people": [{ "name": "Matilda Caballero", "instagram": "princesabenidorm" }]
+      }
+    ]
+  },
+  "star_fox": {
+    "sections": [
+      { "type": "instagram", "instagram": "carrieristudio" },
+      { "type": "heading", "text": "080 Barcelona Fashion 2026" }
+    ]
+  },
+  "sacred_dust": {
+    "sections": [
+      {
+        "role": "Creative Direction & Fashion Design",
+        "people": [{ "name": "Carolina Hakobyan", "instagram": "hakobyanstudio" }]
+      },
+      {
+        "role": "Photography",
+        "people": [{ "name": "Aransa Duque", "instagram": "aransaduque" }]
+      },
+      {
+        "role": "Photography Assistance",
+        "people": [{ "name": "Fernanda Duque", "instagram": "ferduquem" }]
+      },
+      {
+        "role": "Styling",
+        "people": [{ "name": "Omar Bouazza", "instagram": "omarbouazzaoui2.0" }]
+      },
+      {
+        "role": "Model",
+        "people": [{ "name": "Sophie", "instagram": "sophiequex" }]
+      },
+      {
+        "role": "Makeup & Hair",
+        "people": [{ "name": "Anabel", "instagram": "anabel_muah.04" }]
+      }
+    ]
+  },
+  "intimate": {
+    "sections": [
+      {
+        "role": "Direction & Modeling",
+        "people": [{ "name": "Gigi Rojas", "instagram": "giulianaarojass" }]
+      },
+      {
+        "role": "Photography",
+        "people": [{ "name": "Aransa Duque", "instagram": "aransaduque" }]
+      },
+      {
+        "role": "Styling",
+        "people": [{ "name": "Nicole Schvartz", "instagram": "nicoleschvartzz" }]
+      }
+    ]
+  },
+  "ivory": {
+    "sections": [
+      {
+        "role": "Creative Direction",
+        "people": [{ "name": "Aransa Duque", "instagram": "aransaduque" }]
+      },
+      {
+        "role": "Photography",
+        "people": [
+          { "name": "Aransa Duque", "instagram": "aransaduque" },
+          { "name": "Irina Fernández", "instagram": "irinarchive.s" }
+        ]
+      },
+      {
+        "role": "Styling & Design",
+        "people": [
+          { "name": "Paula Gonzaga", "instagram": "paulagonzagaa" },
+          { "name": "Geraldine Ramos", "instagram": "grrral" }
+        ]
+      },
+      {
+        "role": "Makeup & Hair",
+        "people": [
+          { "name": "Mariana Finsterwalder", "instagram": "mariana_muaccount" },
+          { "name": "Júlia Porto", "instagram": "byjupovi" },
+          { "name": "Lucia Marco", "instagram": "lul0mua" }
+        ]
+      },
+      {
+        "role": "Models",
+        "people": [
+          { "name": "Valentina Marini", "instagram": "valentinabmarini" },
+          { "name": "Mònica Guiu", "instagram": "___guiu" },
+          { "name": "Capri", "instagram": "cappri.nna" }
+        ]
+      },
+      {
+        "role": "Production",
+        "people": [{ "name": "Deima Darry", "instagram": "ddeima_" }]
+      },
+      {
+        "role": "Art Department",
+        "people": [
+          { "name": "Silvia Roca Domènech", "instagram": "silvirmist" },
+          { "name": "Fernanda Duque", "instagram": "ferduquem" }
+        ]
+      }
+    ]
+  },
+  "arma_doble_filo": {
+    "sections": [
+      {
+        "role": "Creative Direction & Fashion Design",
+        "people": [{ "name": "Nayara Reyes", "instagram": "_narayaa", "additionalInstagrams": ["nobattaa"] }]
+      },
+      {
+        "role": "Photography",
+        "people": [{ "name": "Aransa Duque", "instagram": "aransaduque" }]
+      },
+      {
+        "role": "Makeup & Hair",
+        "people": [{ "name": "Judit Coletio", "instagram": "lacoleto" }]
+      }
+    ]
+  },
+  "capsule_collection": {
+    "sections": [
+      {
+        "role": "Creative Direction & Fashion Design",
+        "people": [{ "name": "Nico Hedz", "instagram": "nicohedz" }]
+      },
+      {
+        "role": "Photography",
+        "people": [{ "name": "Aransa Duque", "instagram": "aransaduque" }]
+      },
+      {
+        "role": "Makeup & Hair",
+        "people": [{ "name": "Inés", "instagram": "makinesh" }]
+      },
+      {
+        "role": "Makeup Assistance",
+        "people": [{ "name": "Lucía Argüello", "instagram": "luagamy.mua" }]
+      },
+      {
+        "role": "Models",
+        "people": [
+          { "name": "Yasir", "instagram": "katakroki" },
+          { "name": "Varvára Tulinova", "instagram": "shindateki" },
+          { "name": "Aïcha", "instagram": "ran.gif" }
+        ]
+      },
+      {
+        "role": "Production",
+        "people": [
+          { "name": "Irene Vela", "instagram": "alilayass" },
+          { "name": "Kany Hedz", "instagram": "kanyhedz" }
+        ]
+      }
+    ]
+  }
+}

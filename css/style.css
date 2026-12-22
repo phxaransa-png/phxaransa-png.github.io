@@ -1,0 +1,873 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* Fuentes */
+
+.page-title {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.page-header {
+    text-align: center;
+    color: white;
+    padding-top: 1px;
+    padding-bottom: 20px;
+}
+
+h1 {
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 90px;
+}
+
+h2, h3{
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 100;
+    font-style: normal;
+    font-size: 90px;
+    color: #fff;
+}
+  
+  
+body {
+    text-align: center;
+    font-family: "Crimson Text", serif;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 28px;
+}
+
+.projects-page {
+    background-color: #000;
+    color: #fff;
+}
+
+.project-page {
+    background-color: #000;
+    color: #fff;
+}
+
+.projects-page .subtitle {
+    color: #fff;
+}
+
+.projects-page .gallery-item .desc {
+    text-transform: uppercase;
+}
+
+body.loaded {
+    opacity: 1;
+}
+
+body.fade-out {
+    opacity: 0;
+}
+
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    color: white;
+    text-align: center;
+    padding-top: 40vh; /* pushes text down from the very top, adjust to taste */
+}
+
+
+/* Botones  */
+
+.button {
+    background-color: rgba(0, 0, 0, 0);
+    color: white;
+    margin: 15px;
+    border: 1px solid white;  /* shorthand: width, style, color all at once */
+    padding: 12px 24px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 32px;
+
+    text-decoration: none;
+    display: inline-block;
+}
+
+a.button {
+    text-decoration: none;
+    display: inline-block;
+    color: white; /* explicitly override any lingering link-blue */
+}
+
+.button:hover {
+    background-color: #333;
+    transition: 0.2s ease;
+}
+.site-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    color: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: auto;
+    transition: color 200ms ease;
+}
+
+.site-back-arrow {
+    display: inline-block;
+    transition: transform 200ms ease;
+}
+
+.site-back-link:hover,
+.site-back-link:focus-visible {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.site-back-link:hover .site-back-arrow,
+.site-back-link:focus-visible .site-back-arrow {
+    transform: translateX(-3px);
+}
+
+.page-back-position {
+    display: flex;
+    width: max-content;
+    height: 48px;
+    align-items: center;
+    margin: 42px;
+}
+.speech-bubble {
+    position: absolute; 
+    text-align: center;
+    font-family: "Urbanist", sans-serif;
+    font-optical-sizing: auto;
+    font: weight 10px;;
+    font-style: normal;
+    font-size: 20px;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background: rgba(26, 25, 25, 0.439);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 5px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.799);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    white-space: nowrap;
+    z-index: 5;
+}
+
+.speech-bubble .fa-solid,
+.speech-bubble .fa-brands {
+    color: #fff;
+}
+
+.speech-bubble.active {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+    pointer-events: auto;
+}
+
+.buttons {
+    position: relative;
+    display: inline-block;
+}
+
+.desc {
+    padding: 15px;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #ccc;       /* lighter/muted so it doesn't compete with the title */
+    margin-top: 4px;
+    font-weight: normal;
+}
+
+/* Iconos  */
+
+.fa-solid, .fa-brands {
+    color: rgb(164, 94, 44);
+    margin-right: 8px;
+}
+
+/* Galeria */ 
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 262px);  /* match new box width */
+    gap: 100px;
+    justify-content: center;
+}
+
+.gallery-item {
+    border: 3px solid #a2a2a2;
+    width: 262px;            /* was 180px — now fits the 200px image + padding */
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0);
+    border-radius: 5px;
+}
+
+.gallery-item > a.project-link {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+}
+
+.gallery-item > a.project-link:hover {
+    color: #ccc;
+}
+
+.gallery-item:hover {
+    border: 1px solid #777;
+}
+
+.gallery-item .desc {
+    padding: 15px;
+    text-align: center;
+}
+
+.gallery-item:last-child:nth-child(3n+1) {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+#project-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-auto-rows: 8px;
+    column-gap: 24px;
+    row-gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+}
+
+#project-gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: zoom-in;
+    background: rgba(255, 255, 255, 0.06);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+#project-gallery img.is-loaded {
+    opacity: 1;
+}
+    
+@media (max-width: 768px) {
+    #project-gallery {
+    columns: 2;
+    }
+}
+    
+@media (max-width: 480px) {
+    #project-gallery {
+    columns: 1;
+    }
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 100;
+    cursor: zoom-out;
+}
+
+.lightbox.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.lightbox.active img {
+    transform: scale(1);
+}
+
+/* NUDEL fashion film */
+.nudel-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    background: #000;
+}
+
+.nudel-film-stage {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #000;
+}
+
+.nudel-video-frame {
+    width: 100vw;
+    max-width: 177.7778vh;
+    max-width: 177.7778dvh;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+
+.nudel-video-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.nudel-back-link {
+    position: fixed;
+    z-index: 2;
+    top: clamp(12px, 2.2vw, 28px);
+    left: clamp(12px, 2.2vw, 28px);
+}
+
+@media (max-width: 480px) {
+    .nudel-back-link {
+        top: 10px;
+        left: 10px;
+    }
+}
+
+/* Shared full-screen photographic project slideshow */
+.slideshow-page {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    text-align: left;
+    font-family: "Crimson Text", serif;
+    font-size: 16px;
+}
+
+.slideshow-header {
+    position: fixed;
+    z-index: 5;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 30px;
+    pointer-events: none;
+}
+
+.nudel-slideshow-header {
+    justify-content: flex-end;
+}
+
+.slideshow-header a:not(.site-back-link) {
+    color: #fff;
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    line-height: 1;
+    text-decoration: none;
+    pointer-events: auto;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+
+.slideshow-brand {
+    font-size: 25px;
+    letter-spacing: 0.18em;
+}
+
+.slideshow-back {
+    margin-top: 5px;
+}
+
+.slideshow-header a:not(.site-back-link):hover,
+.slideshow-header a:not(.site-back-link):focus-visible {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.slideshow-header a:not(.site-back-link):focus-visible,
+.slideshow-arrow:focus-visible,
+.slideshow-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+.project-slideshow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #000;
+}
+
+.slideshow-stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #000;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.slideshow-stage::after {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    height: min(24vh, 220px);
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.52));
+    content: "";
+    pointer-events: none;
+}
+
+.slideshow-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #000;
+    opacity: 0;
+    transition: opacity 600ms ease;
+    pointer-events: none;
+}
+
+.slideshow-image.is-visible {
+    opacity: 1;
+}
+
+.slideshow-arrow {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    display: grid;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    transform: translateY(-50%);
+    place-items: center;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    cursor: pointer;
+    transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.slideshow-arrow:hover {
+    background: #e8e8e8;
+}
+
+.slideshow-arrow:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.slideshow-arrow-previous {
+    left: 24px;
+}
+
+.slideshow-arrow-next {
+    right: 24px;
+}
+
+.slideshow-arrow svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+
+.slideshow-arrow path {
+    fill: none;
+    stroke: #000;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.slideshow-caption {
+    position: absolute;
+    z-index: 4;
+    bottom: 28px;
+    left: 32px;
+    max-width: min(70vw, 680px);
+    color: #fff;
+    pointer-events: none;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.72);
+}
+
+.slideshow-caption h1 {
+    margin: 0;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    line-height: 1;
+}
+
+.project-credit-trigger {
+    display: inline-flex;
+    align-items: baseline;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    text-align: left;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.project-credit-trigger:hover .project-credit-name {
+    opacity: 0.76;
+}
+
+.project-credit-trigger:focus-visible {
+    outline: 1px solid rgba(255, 255, 255, 0.82);
+    outline-offset: 4px;
+}
+
+.project-credit-indicator {
+    display: inline-block;
+    margin-left: 0.34em;
+    font-family: "Crimson Text", serif;
+    font-size: 0.68em;
+    font-weight: 400;
+    line-height: 1;
+    vertical-align: 0.18em;
+}
+
+.slideshow-caption p {
+    margin-top: 5px;
+    font-family: "Crimson Text", serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.slideshow-toggle {
+    position: absolute;
+    z-index: 4;
+    right: 32px;
+    bottom: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 36px;
+    padding: 6px 0 6px 10px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.72);
+}
+
+.slideshow-toggle:hover {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.slideshow-toggle-icon {
+    display: block;
+    width: 12px;
+    height: 14px;
+    background: linear-gradient(to right, #fff 0 35%, transparent 35% 65%, #fff 65% 100%);
+}
+
+.slideshow-toggle.is-paused .slideshow-toggle-icon {
+    width: 13px;
+    height: 15px;
+    background: #fff;
+    clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+}
+
+.slideshow-status {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(255, 255, 255, 0.72);
+    font-family: "Crimson Text", serif;
+    font-size: 18px;
+}
+
+.project-credits-popover[hidden] {
+    display: none;
+}
+
+.project-credits-popover {
+    position: fixed;
+    z-index: 10;
+    bottom: 102px;
+    left: 32px;
+    display: block;
+    width: min(430px, calc(100vw - 64px));
+    max-height: min(64vh, 620px);
+    max-height: min(64dvh, 620px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 19px 22px 21px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(0, 0, 0, 0.84);
+    color: #fff;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 220ms ease, transform 220ms ease;
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    scrollbar-color: rgba(255, 255, 255, 0.38) transparent;
+    scrollbar-width: thin;
+}
+
+.project-credits-popover.is-open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.project-credits-heading {
+    margin: 0 0 15px;
+    color: rgba(255, 255, 255, 0.72);
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    line-height: 1;
+}
+
+.project-credits-intro {
+    margin: 0 0 16px;
+    font-family: "Crimson Text", serif;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.25;
+}
+
+.project-credits-group + .project-credits-group {
+    margin-top: 13px;
+}
+
+.project-credits-role,
+.project-credits-additional-heading {
+    margin: 0 0 3px;
+    font-family: "Crimson Text", serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.project-credits-person {
+    margin: 0;
+    font-family: "Crimson Text", serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.project-credits-person + .project-credits-person {
+    margin-top: 2px;
+}
+
+.project-credits-popover a {
+    color: #fff;
+    text-decoration-color: rgba(255, 255, 255, 0.5);
+    text-underline-offset: 2px;
+}
+
+.project-credits-popover a:hover,
+.project-credits-popover a:focus-visible {
+    text-decoration-color: #fff;
+}
+
+.nudel-credit-caption {
+    position: fixed;
+    z-index: 3;
+    bottom: 72px;
+    left: 32px;
+    color: #fff;
+    text-align: left;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.72);
+    pointer-events: none;
+}
+
+.nudel-credit-caption h1 {
+    margin: 0;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    line-height: 1;
+}
+
+.nudel-credit-caption p {
+    margin-top: 5px;
+    font-family: "Crimson Text", serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.project-credits-popover[data-project-key="nudel"] {
+    bottom: 148px;
+}
+
+@media (max-width: 600px) {
+    .slideshow-header {
+        gap: 12px;
+        padding: calc(env(safe-area-inset-top, 0px) + 15px) 16px 15px;
+    }
+
+    .slideshow-brand {
+        font-size: 18px;
+        letter-spacing: 0.14em;
+    }
+
+    .slideshow-back {
+        margin-top: 3px;
+    }
+
+    .slideshow-header .site-back-link {
+        gap: 0.35em;
+        font-size: clamp(11px, 3.5vw, 14px);
+    }
+
+    .slideshow-arrow {
+        width: 46px;
+        height: 46px;
+    }
+
+    .slideshow-arrow-previous {
+        left: 10px;
+    }
+
+    .slideshow-arrow-next {
+        right: 10px;
+    }
+
+    .slideshow-caption {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+        left: 16px;
+        max-width: calc(100vw - 126px);
+    }
+
+    .slideshow-caption h1 {
+        font-size: clamp(22px, 6vw, 28px);
+    }
+
+    .slideshow-caption p {
+        font-size: 15px;
+    }
+
+    .project-credits-popover {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 82px);
+        left: 16px;
+        width: calc(100vw - 32px);
+        max-height: min(58vh, 540px);
+        max-height: min(58dvh, 540px);
+        padding: 16px 18px 18px;
+    }
+
+    .project-credits-heading {
+        margin-bottom: 13px;
+        font-size: 17px;
+    }
+
+    .project-credits-role,
+    .project-credits-additional-heading,
+    .project-credits-person,
+    .project-credits-intro {
+        font-size: 15px;
+    }
+
+    .nudel-credit-caption {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 58px);
+        left: 16px;
+    }
+
+    .nudel-credit-caption h1 {
+        font-size: clamp(22px, 6vw, 28px);
+    }
+
+    .nudel-credit-caption p {
+        font-size: 15px;
+    }
+
+    .project-credits-popover[data-project-key="nudel"] {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 124px);
+    }
+
+    .slideshow-toggle {
+        right: 16px;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+        gap: 7px;
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slideshow-image,
+    .slideshow-arrow,
+    .slideshow-header a:not(.site-back-link),
+    .site-back-link,
+    .site-back-arrow,
+    .project-credits-popover {
+        transition-duration: 0.01ms;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-back-link {
+        font-size: 14px;
+    }
+}
