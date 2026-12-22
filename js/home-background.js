@@ -100,10 +100,10 @@
             timeoutId = window.setTimeout(() => finish(false), 15000);
             layer.src = `${folder}/${encodeURIComponent(filename)}`;
 
-            if (layer.complete) {
-                if (layer.naturalWidth > 0) void decodeLoadedImage();
-                else finish(false);
-            }
+            // `complete` may still be true for an empty image in Safari just
+            // after assigning src. Only take the cached-image fast path when
+            // there are decoded pixels; otherwise wait for load/error.
+            if (layer.complete && layer.naturalWidth > 0) void decodeLoadedImage();
         });
     }
 
