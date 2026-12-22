@@ -18,9 +18,11 @@
 
     if (layers.some(layer => !layer)) return;
 
+    document.documentElement.style.setProperty('--home-background-fade-duration', `${fadeDuration}ms`);
+
     let activeLayer = -1;
     let activeSession = null;
-    let sessionNumber = 0;
+    let transitionPromise = Promise.resolve();
 
     function shuffle(items) {
         const shuffled = [...items];
@@ -36,29 +38,69 @@
         if (cancel) cancel();
     }
 
+    function waitForNextFrame() {
+        return new Promise(resolve => window.requestAnimationFrame(resolve));
+    }
+
     function loadImage(layer, folder, filename) {
         cancelImageLoad(layer);
+        layer.classList.remove('is-covered');
 
         return new Promise(resolve => {
             let settled = false;
+            let decodeStarted = false;
+            let timeoutId;
 
             const finish = loaded => {
                 if (settled) return;
                 settled = true;
+                window.clearTimeout(timeoutId);
                 layer.onload = null;
                 layer.onerror = null;
                 if (pendingImageLoads.get(layer) === cancel) pendingImageLoads.delete(layer);
                 resolve(Boolean(loaded && layer.naturalWidth));
             };
 
+            const decodeLoadedImage = async () => {
+                if (decodeStarted || settled) return;
+                decodeStarted = true;
+
+                if (!layer.naturalWidth) {
+                    finish(false);
+                    return;
+                }
+
+                try {
+                    if (typeof layer.decode === 'function') {
+                        await layer.decode();
+                    } else {
+                        await waitForNextFrame();
+                        await waitForNextFrame();
+                    }
+                } catch (error) {
+                    // Some Safari versions reject decode() for a cached image even
+                    // after load; let WebKit finish a paint before checking it.
+                    if (!layer.complete || !layer.naturalWidth) {
+                        finish(false);
+                        return;
+                    }
+                    await waitForNextFrame();
+                }
+
+                finish(layer.complete && layer.naturalWidth > 0);
+            };
+
             const cancel = () => finish(false);
             pendingImageLoads.set(layer, cancel);
-
-            layer.onload = () => finish(layer.naturalWidth > 0);
+            layer.onload = () => { void decodeLoadedImage(); };
             layer.onerror = () => finish(false);
+            timeoutId = window.setTimeout(() => finish(false), 15000);
             layer.src = `${folder}/${encodeURIComponent(filename)}`;
 
-            if (layer.complete && layer.naturalWidth > 0) finish(true);
+            if (layer.complete) {
+                if (layer.naturalWidth > 0) void decodeLoadedImage();
+                else finish(false);
+            }
         });
     }
 
@@ -102,40 +144,101 @@
         return null;
     }
 
+    function waitUntil(session, targetTime) {
+        return new Promise(resolve => {
+            let settled = false;
+            let timerId;
+
+            const finish = ready => {
+                if (settled) return;
+                settled = true;
+                window.clearTimeout(timerId);
+                if (session.cancelWait === cancel) session.cancelWait = null;
+                resolve(Boolean(ready && activeSession === session && !session.cancelled));
+            };
+
+            const cancel = () => finish(false);
+            session.cancelWait = cancel;
+            timerId = window.setTimeout(() => finish(true), Math.max(0, targetTime - performance.now()));
+        });
+    }
+
+    function transitionTo(session, incomingIndex) {
+        const incomingLayer = layers[incomingIndex];
+        const outgoingLayer = activeLayer === -1 ? null : layers[activeLayer];
+        incomingLayer.classList.remove('is-covered');
+
+        // Commit opacity 0 before adding the visible class. This keeps the fade
+        // reliable when WebKit reuses a composited image layer.
+        void incomingLayer.offsetWidth;
+
+        const startedAt = performance.now();
+        const fade = new Promise(resolve => {
+            let settled = false;
+            let fallbackTimer;
+
+            const finish = () => {
+                if (settled) return;
+                settled = true;
+                window.clearTimeout(fallbackTimer);
+                incomingLayer.removeEventListener('transitionend', onTransitionEnd);
+                resolve();
+            };
+
+            const onTransitionEnd = event => {
+                if (event.target === incomingLayer && event.propertyName === 'opacity') finish();
+            };
+
+            incomingLayer.addEventListener('transitionend', onTransitionEnd);
+            fallbackTimer = window.setTimeout(finish, fadeDuration + 200);
+            incomingLayer.classList.add('is-visible');
+            if (outgoingLayer) incomingLayer.classList.add('is-transitioning-in');
+        }).then(() => {
+            if (outgoingLayer) {
+                outgoingLayer.classList.remove('is-visible', 'is-transitioning-in');
+                outgoingLayer.classList.add('is-covered');
+                incomingLayer.classList.remove('is-transitioning-in');
+            }
+        });
+
+        activeLayer = incomingIndex;
+        transitionPromise = fade;
+        return { startedAt, finished: fade };
+    }
+
     function stopSession(session) {
         if (!session) return;
         session.cancelled = true;
-        window.clearTimeout(session.advanceTimer);
-        session.advanceTimer = null;
-
-        if (activeLayer === -1) {
-            layers.forEach(cancelImageLoad);
-        } else {
-            cancelImageLoad(layers[1 - activeLayer]);
-        }
+        if (session.cancelWait) session.cancelWait();
+        layers.forEach(cancelImageLoad);
     }
 
-    function scheduleAdvance(session) {
-        if (activeSession !== session || session.cancelled || session.filenames.length < 2) return;
+    async function rotateSession(session, nextTransitionAt) {
+        if (session.filenames.length < 2) return;
 
-        const incomingLayer = activeLayer === -1 ? 0 : 1 - activeLayer;
-        const nextImageReady = prepareNext(session, layers[incomingLayer]);
-        session.advanceTimer = window.setTimeout(async () => {
-            session.advanceTimer = null;
-            const incomingFilename = await nextImageReady;
+        while (activeSession === session && !session.cancelled) {
+            await transitionPromise;
             if (activeSession !== session || session.cancelled) return;
+
+            const incomingIndex = 1 - activeLayer;
+            const incomingFilename = await prepareNext(session, layers[incomingIndex]);
+            if (activeSession !== session || session.cancelled) return;
+
             if (!incomingFilename) {
-                scheduleAdvance(session);
-                return;
+                const retryReady = await waitUntil(session, performance.now() + rotationIntervals[session.mode]);
+                if (!retryReady) return;
+                nextTransitionAt = performance.now();
+                continue;
             }
 
-            const outgoingLayer = activeLayer;
-            layers[incomingLayer].classList.add('is-visible');
-            if (outgoingLayer !== -1) layers[outgoingLayer].classList.remove('is-visible');
-            activeLayer = incomingLayer;
+            if (!await waitUntil(session, nextTransitionAt)) return;
+            if (activeSession !== session || session.cancelled) return;
+
+            const transition = transitionTo(session, incomingIndex);
             session.lastShown = incomingFilename;
-            scheduleAdvance(session);
-        }, rotationIntervals[session.mode]);
+            nextTransitionAt = transition.startedAt + rotationIntervals[session.mode];
+            await transition.finished;
+        }
     }
 
     async function selectBackgroundSet() {
@@ -144,14 +247,13 @@
 
         stopSession(activeSession);
         const session = {
-            id: ++sessionNumber,
             mode,
             folder: backgroundFolders[mode],
             filenames: [],
             sequence: [],
             sequenceIndex: 0,
             lastShown: null,
-            advanceTimer: null,
+            cancelWait: null,
             cancelled: false
         };
         activeSession = session;
@@ -163,37 +265,43 @@
             if (activeSession === session) console.error(error);
             return;
         }
-        if (activeSession !== session) return;
+        if (activeSession !== session || session.cancelled) return;
         if (!filenames.length) {
             console.error(`No HOME background photographs found in ${session.folder}.`);
             return;
         }
+
         session.filenames = filenames;
         session.sequence = shuffle(filenames);
-        const incomingLayer = activeLayer === -1 ? 0 : 1 - activeLayer;
-        let firstFilename = null;
 
+        // A viewport change can arrive during an existing crossfade. Wait for
+        // it to settle before selecting or replacing either image layer.
+        await transitionPromise;
+        if (activeSession !== session || session.cancelled) return;
+
+        const incomingIndex = activeLayer === -1 ? 0 : 1 - activeLayer;
+        let firstFilename = null;
         for (let attempt = 0; attempt < filenames.length; attempt += 1) {
-            if (activeSession !== session) return;
+            if (activeSession !== session || session.cancelled) return;
             const filename = nextFilename(session);
-            if (await loadImage(layers[incomingLayer], session.folder, filename)) {
+            if (await loadImage(layers[incomingIndex], session.folder, filename)) {
                 firstFilename = filename;
                 break;
             }
         }
 
-        if (activeSession !== session) return;
+        if (activeSession !== session || session.cancelled) return;
         if (!firstFilename) {
             console.error(`No HOME background photograph could be loaded from ${session.folder}.`);
             return;
         }
 
-        const outgoingLayer = activeLayer;
-        layers[incomingLayer].classList.add('is-visible');
-        if (outgoingLayer !== -1) layers[outgoingLayer].classList.remove('is-visible');
-        activeLayer = incomingLayer;
+        const transition = transitionTo(session, incomingIndex);
         session.lastShown = firstFilename;
-        scheduleAdvance(session);
+        await transition.finished;
+        if (activeSession !== session || session.cancelled) return;
+
+        void rotateSession(session, transition.startedAt + rotationIntervals[session.mode]);
     }
 
     const handleViewportChange = () => { void selectBackgroundSet(); };
