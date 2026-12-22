@@ -45,6 +45,7 @@
     function loadImage(layer, folder, filename) {
         cancelImageLoad(layer);
         layer.classList.remove('is-covered');
+        layer.style.opacity = '0';
 
         return new Promise(resolve => {
             let settled = false;
@@ -170,6 +171,7 @@
         const incomingLayer = layers[incomingIndex];
         const outgoingLayer = activeLayer === -1 ? null : layers[activeLayer];
         incomingLayer.classList.remove('is-covered');
+        incomingLayer.style.opacity = '0';
 
         // Commit opacity 0 before adding the visible class. This keeps the fade
         // reliable when WebKit reuses a composited image layer.
@@ -195,11 +197,13 @@
             incomingLayer.addEventListener('transitionend', onTransitionEnd);
             fallbackTimer = window.setTimeout(finish, fadeDuration + 200);
             incomingLayer.classList.add('is-visible');
+            incomingLayer.style.opacity = '1';
             if (outgoingLayer) incomingLayer.classList.add('is-transitioning-in');
         }).then(() => {
             if (outgoingLayer) {
                 outgoingLayer.classList.remove('is-visible', 'is-transitioning-in');
                 outgoingLayer.classList.add('is-covered');
+                outgoingLayer.style.opacity = '0';
                 incomingLayer.classList.remove('is-transitioning-in');
             }
         });
