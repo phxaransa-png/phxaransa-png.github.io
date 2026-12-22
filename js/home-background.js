@@ -80,14 +80,17 @@
                 } catch (error) {
                     // Some Safari versions reject decode() for a cached image even
                     // after load; let WebKit finish a paint before checking it.
-                    if (!layer.complete || !layer.naturalWidth) {
+                    if (!layer.naturalWidth) {
                         finish(false);
                         return;
                     }
                     await waitForNextFrame();
+                    await waitForNextFrame();
                 }
 
-                finish(layer.complete && layer.naturalWidth > 0);
+                // decode() resolving is sufficient even if WebKit has not yet
+                // updated `complete` for this image request.
+                finish(layer.naturalWidth > 0);
             };
 
             const cancel = () => finish(false);
