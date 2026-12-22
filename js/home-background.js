@@ -7,6 +7,11 @@
         desktop: 4000,
         mobile: 3000
     };
+    const darkNavigationPhotos = new Set([
+        'SOL02.JPEG',
+        'SOL03.JPEG',
+        'SOL04 2.JPEG'
+    ]);
     const fadeDuration = 1400;
     const backgroundFolders = {
         desktop: 'assets/home-backgrounds',
@@ -167,7 +172,7 @@
         });
     }
 
-    function transitionTo(session, incomingIndex) {
+    function transitionTo(session, incomingIndex, incomingFilename) {
         const incomingLayer = layers[incomingIndex];
         const outgoingLayer = activeLayer === -1 ? null : layers[activeLayer];
         incomingLayer.classList.remove('is-covered');
@@ -176,6 +181,12 @@
         // Commit opacity 0 before adding the visible class. This keeps the fade
         // reliable when WebKit reuses a composited image layer.
         void incomingLayer.offsetWidth;
+
+        const useDarkNavigation = session.mode === 'mobile' && darkNavigationPhotos.has(incomingFilename);
+        const navigationIsDark = document.body.classList.contains('home-navigation-dark');
+        if (useDarkNavigation !== navigationIsDark) {
+            document.body.classList.toggle('home-navigation-dark', useDarkNavigation);
+        }
 
         const startedAt = performance.now();
         const fade = new Promise(resolve => {
@@ -241,7 +252,7 @@
             if (!await waitUntil(session, nextTransitionAt)) return;
             if (activeSession !== session || session.cancelled) return;
 
-            const transition = transitionTo(session, incomingIndex);
+            const transition = transitionTo(session, incomingIndex, incomingFilename);
             session.lastShown = incomingFilename;
             nextTransitionAt = transition.startedAt + rotationIntervals[session.mode];
             await transition.finished;
@@ -303,7 +314,7 @@
             return;
         }
 
-        const transition = transitionTo(session, incomingIndex);
+        const transition = transitionTo(session, incomingIndex, firstFilename);
         session.lastShown = firstFilename;
         await transition.finished;
         if (activeSession !== session || session.cancelled) return;

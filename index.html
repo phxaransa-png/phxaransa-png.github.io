@@ -188,6 +188,19 @@
             }
         }
 
+        @media (max-width: 600px) and (orientation: portrait) {
+            .home-page .buttons .button,
+            .home-page .buttons .button-arrow {
+                transition: color 300ms ease, text-shadow 300ms ease;
+            }
+
+            .home-page.home-navigation-dark .buttons .button,
+            .home-page.home-navigation-dark .buttons .button-arrow {
+                color: #000000;
+                text-shadow: none;
+            }
+        }
+
         @media (max-width: 480px) {
             .home-page .content {
                 top: max(10vh, calc(env(safe-area-inset-top, 0px) + 24px));
