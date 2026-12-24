@@ -8,12 +8,20 @@
 
     <!-- FUENTES -->
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Bodoni+Moda:opsz,wght@6..96,400&amp;family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&amp;family=Urbanist:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         html {
             scroll-behavior: smooth;
         }
 
         .projects-page .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
             width: min(1200px, 100%);
             margin: 0 auto;
             padding: 1px 24px 8px;
@@ -23,6 +31,53 @@
         .projects-page .page-title {
             margin-bottom: 0;
             text-align: left;
+        }
+
+        .projects-filter {
+            position: relative;
+            flex: 0 0 auto;
+            margin-left: auto;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.42);
+        }
+
+        .projects-filter select {
+            display: block;
+            max-width: 100%;
+            padding: 8px 22px 8px 2px;
+            border: 0;
+            border-radius: 0;
+            appearance: none;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 10px;
+            font-weight: 400;
+            line-height: 1.4;
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+        }
+
+        .projects-filter select option {
+            background: #080808;
+            color: #fff;
+        }
+
+        .projects-filter select:focus-visible {
+            outline: 1px solid rgba(255, 255, 255, 0.72);
+            outline-offset: 3px;
+        }
+
+        .projects-filter-arrow {
+            position: absolute;
+            top: 50%;
+            right: 3px;
+            color: rgba(255, 255, 255, 0.78);
+            font-family: "Courier New", Courier, monospace;
+            font-size: 12px;
+            line-height: 1;
+            pointer-events: none;
+            transform: translateY(-55%);
         }
 
         .projects-page .services-marquee {
@@ -94,6 +149,19 @@
             justify-content: stretch;
             margin: 0 auto;
             padding: 0 24px 60px;
+        }
+
+        .projects-page .gallery-item[hidden] {
+            display: none !important;
+        }
+
+        .projects-page .gallery-item {
+            opacity: 1;
+            transition: opacity 180ms ease;
+        }
+
+        .projects-page .gallery-item.filter-fade-in {
+            opacity: 0;
         }
 
         .projects-page .gallery-item,
@@ -281,6 +349,14 @@
         }
 
         @media (max-width: 600px) {
+            .projects-page .page-header {
+                gap: 12px;
+            }
+
+            .projects-filter select {
+                font-size: 9px;
+            }
+
             .projects-page .gallery {
                 width: min(480px, 100%);
                 grid-template-columns: minmax(0, 1fr);
@@ -307,6 +383,17 @@
             }
         }
 
+        @media (max-width: 480px) {
+            .projects-page .page-header {
+                flex-wrap: wrap;
+                row-gap: 4px;
+            }
+
+            .projects-page .page-title {
+                flex: 1 0 100%;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html {
                 scroll-behavior: auto;
@@ -330,6 +417,10 @@
             .project-cover-image {
                 transition-duration: 0.01ms;
             }
+
+            .projects-page .gallery-item {
+                transition: none;
+            }
         }
 
         @media (max-width: 600px) and (prefers-reduced-motion: reduce) {
@@ -339,7 +430,6 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="../assets/fonts/fonts.css">
 </head>
 <body class="projects-page">
 
@@ -348,6 +438,15 @@
     <!-- WEBSITE TITLE -->
     <div class="page-header">
         <h1 class="page-title">PROJECTS</h1>
+        <div class="projects-filter">
+            <select id="project-category-filter" aria-label="Filter projects by service">
+                <option value="all" selected>ALL PROJECTS</option>
+                <option value="creative-direction">CREATIVE DIRECTION</option>
+                <option value="photography">PHOTOGRAPHY</option>
+                <option value="motion">MOTION</option>
+            </select>
+            <span class="projects-filter-arrow" aria-hidden="true">↓</span>
+        </div>
     </div>
 
     <div class="services-marquee" aria-label="Services">
@@ -463,7 +562,7 @@
     <!-- GALERIA -->
     <div class="gallery">
 
-        <div class="gallery-item" data-gallery-folder="mundi">
+        <div class="gallery-item" data-gallery-folder="mundi" data-categories="creative-direction photography">
             <a href="mundi.html" class="project-link">
                 <div class="project-cover-frame" aria-hidden="true">
                     <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
@@ -474,7 +573,7 @@
             </a>
         </div>
 
-        <div class="gallery-item" data-gallery-folder="angel">
+        <div class="gallery-item" data-gallery-folder="angel" data-categories="creative-direction photography">
             <a href="angel.html" class="project-link">
                 <div class="project-cover-frame" aria-hidden="true">
                     <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
@@ -485,7 +584,7 @@
             </a>
         </div>
 
-        <div class="gallery-item" data-gallery-folder="sacred_dust">
+        <div class="gallery-item" data-gallery-folder="sacred_dust" data-categories="photography">
             <a href="sacred_dust.html" class="project-link">
                 <div class="project-cover-frame" aria-hidden="true">
                     <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
@@ -496,7 +595,7 @@
             </a>
         </div>
 
-        <div class="gallery-item" data-gallery-folder="star_fox">
+        <div class="gallery-item" data-gallery-folder="star_fox" data-categories="photography">
             <a href="star_fox.html" class="project-link">
                 <div class="project-cover-frame" aria-hidden="true">
                     <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
@@ -507,7 +606,7 @@
             </a>
         </div>
 
-        <div class="gallery-item nudel-cover-contain" data-static-image="gallery-icons/nudel_fondonegro.png">
+        <div class="gallery-item nudel-cover-contain" data-static-image="gallery-icons/nudel_fondonegro.png" data-categories="creative-direction motion">
             <a href="nudel.html" class="project-link">
                 <div class="project-cover-frame" aria-hidden="true">
                     <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
@@ -518,7 +617,7 @@
             </a>
         </div>
 
-        <div class="gallery-item" data-gallery-folder="nobatta">
+        <div class="gallery-item" data-gallery-folder="nobatta" data-categories="photography">
             <a href="arma_doble_filo.html" class="project-link">
                 <div class="project-cover-frame" aria-hidden="true">
                     <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
@@ -529,7 +628,7 @@
             </a>
         </div>
 
-        <div class="gallery-item ivory-cover-zoom" data-static-image="../assets/ivory/IMG_1323-Editar.jpg">
+        <div class="gallery-item ivory-cover-zoom" data-static-image="../assets/ivory/IMG_1323-Editar.jpg" data-categories="creative-direction photography">
             <a href="ivory.html" class="project-link">
                 <div class="project-cover-frame" aria-hidden="true">
                     <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
@@ -540,7 +639,7 @@
             </a>
         </div>
 
-        <div class="gallery-item intimate-cover-zoom" data-static-image="../assets/gigi_rojas/IMG_3063.jpg">
+        <div class="gallery-item intimate-cover-zoom" data-static-image="../assets/gigi_rojas/IMG_3063.jpg" data-categories="photography">
             <a href="gigi_rojas.html" class="project-link">
                 <div class="project-cover-frame" aria-hidden="true">
                     <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
@@ -551,7 +650,7 @@
             </a>
         </div>
 
-        <div class="gallery-item" data-gallery-folder="capsulle_collection">
+        <div class="gallery-item" data-gallery-folder="capsulle_collection" data-categories="photography">
             <a href="capsule_collection.html" class="project-link">
                 <div class="project-cover-frame" aria-hidden="true">
                     <img class="project-cover-image is-active" alt="" loading="lazy" decoding="async">
@@ -594,6 +693,56 @@
     <script>
         (() => {
             const cards = Array.from(document.querySelectorAll('.projects-page .gallery-item'));
+            const categoryFilter = document.getElementById('project-category-filter');
+            const returnCategoryKey = 'projects-return-category';
+            let revealFrame = 0;
+
+            function applyCategory(category, animate = false) {
+                if (revealFrame) cancelAnimationFrame(revealFrame);
+
+                cards.forEach(card => {
+                    card.classList.remove('filter-fade-in');
+                    const categories = (card.dataset.categories || '').split(/\s+/).filter(Boolean);
+                    const matches = category === 'all' || categories.includes(category);
+                    card.hidden = !matches;
+                    if (matches && animate) card.classList.add('filter-fade-in');
+                });
+
+                if (animate) {
+                    revealFrame = requestAnimationFrame(() => {
+                        cards.forEach(card => card.classList.remove('filter-fade-in'));
+                        revealFrame = 0;
+                    });
+                }
+            }
+
+            try {
+                const returnCategory = sessionStorage.getItem(returnCategoryKey);
+                if (returnCategory && Array.from(categoryFilter.options).some(option => option.value === returnCategory)) {
+                    categoryFilter.value = returnCategory;
+                }
+                sessionStorage.removeItem(returnCategoryKey);
+            } catch (error) {
+                // Filtering still works if browser storage is unavailable.
+            }
+
+            applyCategory(categoryFilter.value);
+
+            categoryFilter.addEventListener('change', () => {
+                applyCategory(categoryFilter.value, true);
+            });
+
+            cards.forEach(card => {
+                const link = card.querySelector('.project-link');
+                link.addEventListener('click', event => {
+                    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    try {
+                        sessionStorage.setItem(returnCategoryKey, categoryFilter.value);
+                    } catch (error) {
+                        // The project link remains usable if browser storage is unavailable.
+                    }
+                });
+            });
 
             function assetUrl(folder, file) {
                 if (file.startsWith('/')) return file;
