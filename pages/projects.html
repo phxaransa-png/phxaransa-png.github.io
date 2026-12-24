@@ -349,8 +349,35 @@
         }
 
         @media (max-width: 600px) {
+            .projects-page {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                overflow-x: hidden;
+            }
+
             .projects-page .page-header {
+                display: contents;
                 gap: 12px;
+            }
+
+            .projects-page .page-title {
+                order: 1;
+                flex: none;
+                width: 100%;
+                margin: 20px 0 16px;
+                padding: 0 24px;
+                text-align: left;
+            }
+
+            .projects-page .services-marquee {
+                order: 2;
+                margin: 0 auto;
+            }
+
+            .projects-page .projects-filter {
+                order: 3;
+                justify-self: end;
+                margin: 14px 24px 22px 0;
             }
 
             .projects-filter select {
@@ -358,9 +385,14 @@
             }
 
             .projects-page .gallery {
+                order: 4;
                 width: min(480px, 100%);
                 grid-template-columns: minmax(0, 1fr);
                 row-gap: 34px;
+            }
+
+            .projects-page .projects-footer {
+                order: 5;
             }
 
             .projects-page .gallery-item .desc {

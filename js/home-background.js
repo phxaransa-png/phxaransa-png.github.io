@@ -12,6 +12,11 @@
         desktop: 'assets/home-backgrounds',
         mobile: 'assets/home-backgrounds-mobile'
     };
+    const darkMobileNavigationBackgrounds = new Set([
+        'SOL02.JPEG',
+        'SOL03.JPEG',
+        'SOL04 2.JPEG'
+    ]);
     const mobilePortraitQuery = window.matchMedia('(max-width: 600px) and (orientation: portrait)');
     const pendingImageLoads = new Map();
     const manifestCache = new Map();
@@ -21,6 +26,12 @@
     let activeLayer = -1;
     let activeSession = null;
     let sessionNumber = 0;
+
+    function syncNavigationTone(mode, filename) {
+        const useDarkNavigation = mode === 'mobile'
+            && darkMobileNavigationBackgrounds.has(filename.toUpperCase());
+        document.body.classList.toggle('has-dark-mobile-navigation', useDarkNavigation);
+    }
 
     function shuffle(items) {
         const shuffled = [...items];
@@ -130,6 +141,7 @@
             }
 
             const outgoingLayer = activeLayer;
+            syncNavigationTone(session.mode, incomingFilename);
             layers[incomingLayer].classList.add('is-visible');
             if (outgoingLayer !== -1) layers[outgoingLayer].classList.remove('is-visible');
             activeLayer = incomingLayer;
@@ -189,6 +201,7 @@
         }
 
         const outgoingLayer = activeLayer;
+        syncNavigationTone(session.mode, firstFilename);
         layers[incomingLayer].classList.add('is-visible');
         if (outgoingLayer !== -1) layers[outgoingLayer].classList.remove('is-visible');
         activeLayer = incomingLayer;
